@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <td>UserName</td>
+            <td>vehicle Number</td>
+            <td>Vehicle Type</td>
+            <td>model</td>
+            <td>registrationdate</td>
+            <td>chassis Number</td>
+            <td>Engine Number</td>
+            <td></td>
+        </tr>
+         {% for i in vehicle %}
+        <tr>
+            <td>{{i.userId.name}}</td>
+            <td>{{i.vehicleNumber}}</td>
+            <td>{{i.vehicletype}}</td>
+            <td>{{i.model}}</td>
+            <td>{{i.registrationdate}}</td>
+            <td>{{i.chassisnumber}}</td>
+            <td>{{i.enginenumber}}</td>
+            <td><a href="DeleteVehicle/{{i.id}}">Delete</a></td>
+        </tr>
+         {% endfor %}
+    </table>
+</body>
+</html>
