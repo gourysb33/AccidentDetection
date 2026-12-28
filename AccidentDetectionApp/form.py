@@ -35,7 +35,7 @@ class AlertForm(ModelForm):
 class ContactForm(ModelForm):
     class Meta():        
        model = contactTable
-       fields = ["userId","contactname","phone","email","address"]
+       fields = ["userId","contactname","phone","Relationship"]
 
 class MemberForm(ModelForm):
     class Meta():     

@@ -53,8 +53,8 @@ class contactTable(models.Model):
     userId = models.ForeignKey(UserTable,on_delete=models.CASCADE)
     contactname = models.CharField(max_length=30, null=True, blank=True)
     phone = models.BigIntegerField( null=True, blank=True)
-    email = models.CharField(max_length=30, null=True, blank=True)
-    address =  models.CharField(max_length=30, null=True, blank=True)
+    Relationship = models.CharField(max_length=30, null=True, blank=True)
+    
 
 class MemberTable(models.Model):
     userId = models.ForeignKey(UserTable,on_delete=models.CASCADE)

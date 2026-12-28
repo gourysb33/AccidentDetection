@@ -43,7 +43,7 @@ class AlertSerializer(serializers.ModelSerializer):
 class contactSerializer(serializers.ModelSerializer):
     class Meta:
         model=contactTable
-        fields=['userId','contactname','phone','email','address']
+        fields=['userId','contactname','phone','Relationship']
 
 
 class MemberSerializer(serializers.ModelSerializer):

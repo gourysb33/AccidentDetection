@@ -140,12 +140,12 @@ class UserReg_api(APIView):
 class LoginPage_api(APIView):
     def post(self,request):
         response_dict={}
-        username=request.data.get('username')
+        username=request.data.get('Username')
         password=request.data.get('password')
         if not username or not password:
             response_dict['message']="failed"
             return Response(response_dict,status=status.HTTP_400_BAD_REQUEST)
-        t_user=LoginTable.objects.filter(username=username,password=password).first()
+        t_user=LoginTable.objects.filter(Username=username,password=password).first()
         if not t_user:
             response_dict['message']="invalid user"
             return Response(response_dict,status=status.HTTP_404_NOT_FOUND)
@@ -159,12 +159,72 @@ class LoginPage_api(APIView):
 
 
 class ViewVehicle_api(APIView):
-    def get(self,request):
-        d=VehicleTable.objects.all()
-        serializer=VehicleSerializer(d,many=True)
-        return Response(serializer.data,status=status.HTTP_200_OK)
+    
+
+    def get(self, request, loginid):
+        try:
+            # Get login record
+            t_user = LoginTable.objects.get(id=loginid)
+
+            # Get user profile using LOGIN foreign key
+            t_userid = UserTable.objects.get(LOGIN=t_user)
+
+            # Get vehicles belonging to this user
+            vehicles = VehicleTable.objects.filter(userId=t_userid)
+
+            serializer = VehicleSerializer(vehicles, many=True)
+
+            return Response(
+                serializer.data,
+                status=status.HTTP_200_OK
+            )
+
+        except LoginTable.DoesNotExist:
+            return Response(
+                {'message': 'Login user not found'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        except UserTable.DoesNotExist:
+            return Response(
+                {'message': 'User profile not found'},
+                status=status.HTTP_404_NOT_FOUND
+            )
 
 
+    
+
+    def post(self, request, loginid):
+        try:
+            t_user = LoginTable.objects.get(id=loginid)
+            t_userid = UserTable.objects.get(LOGIN=t_user)
+
+            VehicleTable.objects.create(
+                userId=t_userid,
+                vehicleNumber=request.data.get('vehicleNumber'),
+                vehicletype=request.data.get('vehicletype'),
+                model=request.data.get('model'),
+                registrationdate=request.data.get('registrationdate'),
+                chassisnumber=request.data.get('chassisnumber'),
+                enginenumber=request.data.get('enginenumber')
+            )
+
+            return Response(
+                {'message': 'success'},
+                status=status.HTTP_201_CREATED
+            )
+
+        except LoginTable.DoesNotExist:
+            return Response(
+                {'message': 'Login user not found'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        except UserTable.DoesNotExist:
+            return Response(
+                {'message': 'User profile not found'},
+                status=status.HTTP_404_NOT_FOUND
+            )
 
 class Viewcontact_api(APIView):
     def get(self,request):

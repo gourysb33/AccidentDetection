@@ -17,9 +17,15 @@ urlpatterns = [
     path('DeleteAlert/<int:id>',DeleteAlert.as_view(),name='DeleteAlert'),
     path('AddAuthority',AddAuthority.as_view(),name='AddAuthority'),
     path('EditAuthority/<int:id>',EditAuthority.as_view(),name='EditAuthority'),
+
+
+
+
+
+
     path('UserRegistration',UserReg_api.as_view(),name='UserRegistration'),
     path('LoginPage',LoginPage_api.as_view(),name='LoginPage'),
-    path('Vehicle',ViewVehicle_api.as_view(),name='Vehicle'),
+    path('Vehicle/<int:loginid>',ViewVehicle_api.as_view(),name='Vehicle'),
     path('contact',Viewcontact_api.as_view(),name='contact'),
     path('Alert',ViewAlert_api.as_view(),name='Alert'),
     path('Member',ViewMember_api.as_view(),name='Member'),
