@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <td>Name</td>
+            <td>Authority type</td>
+            <td>Phone</td>
+            <td>Address</td>
+            <td>latitude</td>
+            <td>longitude</td>
+            <td></td>
+        </tr>
+        {% for i in authority %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{i.Authoritytype}}</td>
+            <td>{{i.Phone}}</td>
+            <td>{{i.address}}</td>
+            <td>{{i.latitude}}</td>
+            <td>{{i.longitude}}</td>
+            <td>
+                <a href="EditAuthority/{{i.id}}">edit</a><br>
+                <a href="/DeleteAuthority/{{ i.LOGIN.id }}">
+                    <button>delete</button></a></td>
+        </tr>
+        {% endfor %}
+        <tr align="center">
+            <td colspan="7"><a href="AddAuthority">Add new</a></td>
+        </tr>
+    </table>
+</body>
+</html>

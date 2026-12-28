@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+    <tr>
+        <td>Name</td>
+        <td>Age</td>
+        <td>Gender</td>
+        <td>Address</td>
+        <td>Email</td>
+        <td>Phone</td>
+        <td>Delete</td>
+    </tr>
+    {% for i in user %}
+    <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.age}}</td>
+        <td>{{i.gender}}</td>
+        <td>{{i.address}}</td>
+        <td>{{i.email}}</td>
+        <td>{{i.phone}}</td>
+        <td><a href="/DeleteUser/{{i.LOGIN.id}}">
+            <button>delete</button></a></td>
+    </tr>
+    {% endfor %}
+    </table>
+</body>
+</html>
